@@ -1,0 +1,32 @@
+// Konfigurasi Firebase dari Firebase Console
+const firebaseConfig = {
+  apiKey: "AIzaSyB1e6g6e5-firesbaseapp",
+  authDomain: "testlogin-ef65b.firebaseapp.com",
+  projectId: "testlogin-ef65b",
+  storageBucket: "testlogin-ef65b.appspot.com",
+  messagingSenderId: "575221211279",
+  appId: "1:575221211279:web:5e5e5e5e5e5e5e5e",
+  measurementId: "G-5E5E5E5E5E"
+};
+
+// Inisialisasi Firebase
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// Fungsi Login
+function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => document.getElementById("status").innerText = "Login berhasil!")
+    .catch(error => document.getElementById("status").innerText = error.message);
+}
+
+// Fungsi Registrasi
+function register() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  auth.createUserWithEmailAndPassword(email, password)
+    .then(() => document.getElementById("status").innerText = "Registrasi berhasil!")
+    .catch(error => document.getElementById("status").innerText = error.message);
+}
